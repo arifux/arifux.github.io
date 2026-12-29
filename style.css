@@ -755,9 +755,9 @@ body.nav-drawer-open {
 }
 
 .intro__promise p {
-  font-size: clamp(19px, 1.67vw, 16px);
+  font-size: clamp(20px, 1.67vw, 16px);
   line-height: 1.5;
-  max-width: 26rem
+  max-width: 28rem
 }
 
 .intro__tag {
@@ -793,6 +793,10 @@ body.nav-drawer-open {
   .word {
     height: clamp(140px, min(27vw, 30svh), 300px)
   }
+
+  .word__note {
+    top: 76%
+  }
 }
 
 @media(max-width: 560px) {
@@ -805,16 +809,17 @@ body.nav-drawer-open {
   }
 
   .word__note {
-    left: 6%;
-    top: 66%;
-    font-size: 22px
+    left: 0%;
+    top: 120%;
+    font-size: 24px
   }
 
   .word__line {
     display: block;
-    left: 34%;
-    top: 82%;
-    width: 58%
+    left: 0%;
+    top: 135%;
+    width: 70%;
+    rotate: -3.5deg;
   }
 }
 
@@ -1768,7 +1773,7 @@ body.nav-drawer-open {
   letter-spacing: -.08em
 }
 
-.story-timeline__carousel {
+.story-timeline__grid {
   display: grid;
   gap: 24px;
   min-width: 0
@@ -1776,17 +1781,12 @@ body.nav-drawer-open {
 
 .story-timeline__list {
   display: grid;
-  grid-auto-columns: minmax(160px, 220px);
-  grid-auto-flow: column;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0;
   min-width: 0;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
   list-style: none;
   padding: 64px 0 76px;
-  margin: 0;
-  scrollbar-color: var(--blue) var(--rule);
-  scrollbar-width: thin
+  margin: 0
 }
 
 .story-timeline__list li {
@@ -1838,51 +1838,10 @@ body.nav-drawer-open {
   color: var(--blue)
 }
 
-.story-timeline__list:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 4px
-}
-
-.story-timeline__controls {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px
-}
-
-.story-timeline__arrow {
-  display: grid;
-  width: 64px;
-  height: 64px;
-  place-items: center;
-  border: 1px solid var(--rule);
-  color: var(--ink);
-  transition: background-color .25s ease, color .25s ease, border-color .25s ease
-}
-
-.story-timeline__arrow svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round
-}
-
-.story-timeline__arrow:not(:disabled):hover {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--white)
-}
-
-.story-timeline__arrow:disabled {
-  color: #a4a49f;
-  cursor: default
-}
-
 @media(max-width: 700px) {
   .story-timeline__list {
-    grid-auto-columns: minmax(200px, 240px)
+    grid-template-columns: 1fr;
+    gap: 24px
   }
 }
 
@@ -1893,7 +1852,8 @@ body.nav-drawer-open {
   }
 
   .story-timeline__list li {
-    grid-template-rows: 120px auto;
+    grid-template-columns: 72px 1fr;
+    grid-template-rows: auto;
     gap: 14px;
     padding-inline: 12px
   }
